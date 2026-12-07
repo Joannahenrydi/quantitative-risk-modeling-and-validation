@@ -1,0 +1,116 @@
+{
+  "data": "synthetic",
+  "seed": 20261207,
+  "paths": 100000,
+  "confidence": 0.975,
+  "book": {
+    "spot": 100,
+    "strike": 100,
+    "volatility": 0.25,
+    "rate": 0.03,
+    "maturity": 0.23809523809523808,
+    "shares": 30,
+    "straddles": -100
+  },
+  "initial_greeks": {
+    "delta": 20.48414051403162,
+    "gamma": -6.494134843503253,
+    "vega_per_unit": -3865.5564544662225
+  },
+  "factor_assumptions": {
+    "current": {
+      "spot_scale": 0.25,
+      "vol_scale": 0.6,
+      "correlation": -0.55
+    },
+    "stressed": {
+      "spot_scale": 0.45,
+      "vol_scale": 1.0,
+      "correlation": -0.75
+    }
+  },
+  "nonlinear_one_day": {
+    "full": {
+      "var_975": 135.54108625675258,
+      "es_975": 168.68394828774098,
+      "rmse_vs_full": 0.0,
+      "mean_error_in_full_tail": 0.0
+    },
+    "delta_vega": {
+      "var_975": 111.4889717644633,
+      "es_975": 134.71510485501497,
+      "rmse_vs_full": 14.016830866402273,
+      "mean_error_in_full_tail": -36.18735076178469
+    },
+    "delta_gamma_vega": {
+      "var_975": 136.42905546061172,
+      "es_975": 170.71132431637784,
+      "rmse_vs_full": 0.5568864333798531,
+      "mean_error_in_full_tail": 2.025311433936042
+    }
+  },
+  "prescribed_stress": {
+    "selloff_vol_up": {
+      "spot_return": -0.15,
+      "vol_shift": 0.15,
+      "losses": {
+        "full": 1332.8605260819293,
+        "delta_vega": 875.4154109331918,
+        "delta_gamma_vega": 1612.258758793499
+      }
+    },
+    "rally_vol_up": {
+      "spot_return": 0.15,
+      "vol_shift": 0.1,
+      "losses": {
+        "full": 534.4445160552002,
+        "delta_vega": 66.83021786647913,
+        "delta_gamma_vega": 803.673565726785
+      }
+    },
+    "vol_only": {
+      "spot_return": 0,
+      "vol_shift": 0.15,
+      "losses": {
+        "full": 566.570846636474,
+        "delta_vega": 566.9644315157041,
+        "delta_gamma_vega": 566.9644315157041
+      }
+    }
+  },
+  "frtb_style_example": {
+    "current_full": {
+      "base_es": 753.748639450844,
+      "nested_subset_es": {
+        "20": 313.020700918269,
+        "40": 0.0,
+        "60": 0.0,
+        "120": 0.0
+      },
+      "liquidity_adjusted_es": 816.1611180872089
+    },
+    "current_reduced": {
+      "base_es": 620.4224242081995,
+      "nested_subset_es": {
+        "20": 0.0,
+        "40": 0.0,
+        "60": 0.0,
+        "120": 0.0
+      },
+      "liquidity_adjusted_es": 620.4224242081995
+    },
+    "stressed_reduced": {
+      "base_es": 1478.368730938802,
+      "nested_subset_es": {
+        "20": 0.0,
+        "40": 0.0,
+        "60": 0.0,
+        "120": 0.0
+      },
+      "liquidity_adjusted_es": 1478.368730938802
+    },
+    "point_in_time_reduced_to_full_ratio": 0.7601715034676594,
+    "multiplier": 1.3154926163876437,
+    "stress_scaled_es": 1944.783149848365
+  }
+}

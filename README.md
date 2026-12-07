@@ -4,6 +4,20 @@
 
 Reproducible synthetic benchmarks and a five-model historical study cover market risk measurement, stress testing and VaR–ES backtesting.
 
+## Five-Phase Research Status
+
+All five phases are complete within the published research scope.
+
+| Phase | Completion evidence |
+| --- | --- |
+| 1 · Mathematical & numerical validation | Analytical Gaussian benchmark, Monte Carlo VaR/ES, stress scenarios and component ES attribution. [Synthetic output](results/synthetic.json) |
+| 2 · Statistical validation | Kupiec unconditional coverage and Christoffersen independence and conditional coverage tests. [VaR report](docs/var-backtesting.md) |
+| 3 · Finite-sample size & power | 180,000 simulated sequences under IID and clustered processes. [Power study](docs/var-power-study.md) |
+| 4 · Empirical model validation | Five models and 4,762 historical out-of-sample forecasts on six public ETFs. [Empirical report](docs/empirical-results.md) |
+| 5 · Advanced risk validation | Joint VaR–ES backtests, nonlinear option stress and full revaluation, and an executable FRTB-style ES illustration. [Advanced risk report](docs/advanced-risk.md) |
+
+The release audit passed 28 tests and reproduced all five recorded output files byte for byte, using the original local empirical price snapshot.
+
 ## Key Findings
 
 - On the synthetic Gaussian portfolio, **100,000 Monte Carlo draws** gave 97.5% VaR and ES of **16,854.75** and **20,115.62**, versus analytical values of **16,814.62** and **20,056.11**.
@@ -26,6 +40,10 @@ Across 180,000 simulated sequences, the nominal 5% tests showed materially diffe
 ## Expected Shortfall Backtesting
 
 The 97.5% rolling VaR–ES joint calibration test gave **p = 0.7287** on 1,250 synthetic losses. In a known-Gaussian control, holding VaR fixed while halving the ES–VaR spread left all 27 VaR hits unchanged but triggered rejection by the joint test (**p = 0.0005**). [Methods, results and reproduction](docs/es-backtesting.md)
+
+## Advanced Risk Validation
+
+In the synthetic option book, full-revaluation 97.5% ES was **168.68** versus **134.72** under Delta–Vega and **170.71** under Delta–Gamma–Vega. Under a joint selloff and volatility shock, the quadratic approximation overstated the full-revaluation loss. The FRTB research lab demonstrates liquidity-horizon aggregation and stressed scaling on the same book. [Advanced risk study](docs/advanced-risk.md) · [FRTB research](docs/basel-iii-market-risk.md)
 
 ## Empirical Market Validation
 
@@ -73,7 +91,7 @@ Static linear exposures and synthetic inputs. See [Basel III implementation gaps
 
 ## Research Status
 
-**Synthetic validation and historical empirical model comparison complete.** Prospective and production-level regulatory validation remain open.
+**Five research phases complete.** Prospective validation and production-level regulatory validation remain outside the research scope.
 
 ## Detailed Research Notes
 
@@ -124,4 +142,4 @@ The fixed-seed experiment uses a synthetic portfolio and shocks. See the
 The baseline assumes linear exposures. The simulation uses a fixed Gaussian
 covariance, while the separate backtesting sample includes a temporary
 volatility shock. Exception counts and adjacent exceptions are descriptive
-diagnostics. Formal coverage and independence results are in the [P0 report](docs/var-backtesting.md). Nonlinear revaluation remains outside the current implementation. See [Empirical Market Validation](#empirical-market-validation) for the separate ETF study.
+diagnostics. Formal coverage and independence results are in the [P0 report](docs/var-backtesting.md). The [advanced risk study](docs/advanced-risk.md) adds nonlinear option revaluation. See [Empirical Market Validation](#empirical-market-validation) for the separate ETF study.
