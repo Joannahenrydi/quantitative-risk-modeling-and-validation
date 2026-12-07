@@ -1,0 +1,33 @@
+{
+  "data": "synthetic",
+  "seed": 20261207,
+  "confidence": 0.975,
+  "monte_carlo_paths": 100000,
+  "gaussian_var_es": [
+    16814.617723965282,
+    20056.11356889816
+  ],
+  "monte_carlo_var_es": [
+    16854.745574751196,
+    20115.623122819437
+  ],
+  "historical_var_es_first_window": [
+    17205.30672047091,
+    19212.38359485178
+  ],
+  "component_es_first_window": [
+    16085.885921073588,
+    3126.4976737781913
+  ],
+  "stress_losses": {
+    "joint_selloff": 96000.0,
+    "equal_selloff": 80000.0
+  },
+  "rolling_99pct_var": {
+    "observations": 1250,
+    "exceptions": 13,
+    "exception_rate": 0.0104,
+    "nominal_rate": 0.010000000000000009,
+    "adjacent_exceptions": 0
+  }
+}

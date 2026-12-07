@@ -1,0 +1,49 @@
+"""Single-period linear risk simulation, stress testing and VaR validation."""
+
+from statistics import NormalDist
+
+import numpy as np
+
+from .tail import empirical_tail
+
+
+def scenario_losses(exposures, shocks):
+    return -np.asarray(shocks, dtype=float) @ np.asarray(exposures, dtype=float)
+
+
+def gaussian_losses(exposures, mean, covariance, paths, rng):
+    shocks = rng.multivariate_normal(mean, covariance, size=paths, check_valid="raise")
+    return scenario_losses(exposures, shocks)
+
+
+def gaussian_reference(exposures, mean, covariance, confidence):
+    z = NormalDist().inv_cdf(confidence)
+    location = -np.dot(exposures, mean)
+    scale = np.sqrt(exposures @ covariance @ exposures)
+    return (float(location + scale * z),
+            float(location + scale * NormalDist().pdf(z) / (1 - confidence)))
+
+
+def rolling_var(losses, window, confidence):
+    losses = np.asarray(losses, dtype=float)
+    if not 1 <= window < len(losses):
+        raise ValueError("Window must be shorter than the sample")
+    return np.array([empirical_tail(losses[t-window:t], confidence)[0]
+                     for t in range(window, len(losses))])
+
+
+def exception_summary(realized, forecasts, confidence):
+    realized = np.asarray(realized, dtype=float)
+    forecasts = np.asarray(forecasts, dtype=float)
+    if (realized.ndim != 1 or realized.size == 0 or realized.shape != forecasts.shape
+            or not np.isfinite(realized).all() or not np.isfinite(forecasts).all()
+            or not 0 < confidence < 1):
+        raise ValueError("Require aligned finite vectors and a valid confidence level")
+    breaches = realized > forecasts
+    return {
+        "observations": int(breaches.size),
+        "exceptions": int(breaches.sum()),
+        "exception_rate": float(breaches.mean()),
+        "nominal_rate": 1 - confidence,
+        "adjacent_exceptions": int(np.count_nonzero(breaches[1:] & breaches[:-1])),
+    }
