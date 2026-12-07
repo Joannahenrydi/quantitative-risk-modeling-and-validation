@@ -1,10 +1,60 @@
 # Quantitative Risk Modeling and Validation
 
+## Executive Summary
+
+A reproducible synthetic benchmark covers market risk measurement, stress testing and VaR backtesting.
+
+## Research Question
+
+How do empirical and simulated tail-risk estimates compare with a Gaussian reference, and how often does rolling VaR breach?
+
+## Mathematical Framework
+
+VaR is the inverse empirical loss CDF. ES averages the worst tail probability with fractional cutoff weights.
+
+## Data & Assumptions
+
+Synthetic fixed exposures and factor shocks. The backtest sample includes a temporary volatility shock.
+
+## Model Architecture
+
+Tail estimators and attribution operate on losses from linear exposures. Separate validation code handles simulation, stress and exceptions.
+
+## Experimental Design
+
+Compare 100,000 Monte Carlo draws with the Gaussian reference, apply deterministic shocks and backtest using prior 250-observation windows.
+
+## Results
+
+Rolling 99% VaR recorded 13 exceptions in 1,250 synthetic observations (1.04%).
+
+## Validation
+
+Tests cover tail weighting, attribution reconciliation, the Gaussian reference and forecast timing.
+
+## Failure Analysis
+
+An exception rate near 1% provides a descriptive check. Kupiec, Christoffersen and ES tests remain pending.
+
+## Reproducibility
+
+See [Reproduce](#reproduce) and the [recorded results](results/synthetic.json).
+
+## Limitations
+
+Static linear exposures and synthetic inputs. See [Basel III implementation gaps](docs/basel-iii-market-risk.md).
+
+## Research Status
+
+**Synthetic baseline verified.** Formal statistical and empirical validation pending.
+
+## Detailed Research Notes
+
 A reproducible market-risk research project covering historical Value at Risk
 (VaR), Expected Shortfall (ES), Gaussian Monte Carlo, deterministic stress
 scenarios, rolling VaR backtesting, and Basel III market-risk research.
 
-## Methods and provenance
+### Methods and provenance
 
 - Positive numbers represent losses. Historical VaR uses the inverse empirical
   CDF. ES integrates the worst tail probability, with fractional weighting at
@@ -20,7 +70,7 @@ scenarios, rolling VaR backtesting, and Basel III market-risk research.
 - The [Basel III research note](docs/basel-iii-market-risk.md) maps these
   concepts to the Basel market-risk framework and lists implementation gaps.
 
-## Reproduce
+### Reproduce
 
 Recorded with Python 3.13.3 and NumPy 2.5.3.
 
@@ -32,7 +82,7 @@ python -m unittest discover -s tests -v
 python experiment.py
 ```
 
-## Synthetic baseline
+### Synthetic baseline
 
 The fixed-seed experiment uses a synthetic portfolio and shocks. See the
 [complete output](results/synthetic.json).
