@@ -39,8 +39,9 @@ The transition counts were `n00=1223, n01=13, n10=13, n11=0`.
 Only 13 transitions start from a hit, and none is followed by another hit,
 so the first-order independence test has limited power and the chi-squared
 approximation is fragile. These results summarize one synthetic path. They
-provide neither empirical nor regulatory validation, and do not test ES or
-higher-order dependence.
+provide neither empirical nor regulatory validation. These LR tests do not
+assess higher-order dependence. The separate [VaR–ES study](es-backtesting.md)
+checks tail severity.
 
 Run `python -m unittest discover -s tests -v` and `python experiment.py`
 to regenerate the [recorded results](../results/synthetic.json).

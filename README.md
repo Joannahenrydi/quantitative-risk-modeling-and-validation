@@ -23,6 +23,10 @@ Regenerate from the repository root with `python -m pip install matplotlib==3.11
 
 Across 180,000 simulated sequences, the nominal 5% tests showed materially different actual rejection rates in sparse samples. At 250 observations under calibrated IID hits, Kupiec rejected **9.35%**, while Christoffersen independence rejected **1.32%** and was unassessable in **7.95%**. At 1,250 observations the independence test detected the specified clustered alternative in **81.35%** of runs. [Study design, results and reproduction](docs/var-power-study.md)
 
+## Expected Shortfall Backtesting
+
+The 97.5% rolling VaR–ES joint calibration test gave **p = 0.7287** on 1,250 synthetic losses. In a known-Gaussian control, holding VaR fixed while halving the ES–VaR spread left all 27 VaR hits unchanged but triggered rejection by the joint test (**p = 0.0005**). [Methods, results and reproduction](docs/es-backtesting.md)
+
 ## Research Question
 
 How do empirical and simulated tail-risk estimates compare with a Gaussian reference, and how often does rolling VaR breach?
@@ -53,7 +57,7 @@ Tests cover tail weighting, attribution reconciliation, the Gaussian reference a
 
 ## Failure Analysis
 
-The 99% VaR lab recorded 13 hits but no consecutive hits, so inference on exception clustering is weak. ES backtesting and empirical validation remain pending.
+The 99% VaR lab recorded 13 hits but no consecutive hits, so inference on exception clustering is weak. The separate ES study checks tail severity using joint VaR–ES calibration. Empirical validation remains pending.
 
 ## Reproducibility
 
@@ -65,7 +69,7 @@ Static linear exposures and synthetic inputs. See [Basel III implementation gaps
 
 ## Research Status
 
-**P0 formal VaR backtesting complete on synthetic data.** Empirical validation and ES backtesting pending.
+**Formal VaR and VaR–ES backtesting implemented on synthetic data.** Empirical validation remains pending.
 
 ## Detailed Research Notes
 

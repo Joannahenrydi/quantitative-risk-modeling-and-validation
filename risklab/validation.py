@@ -24,12 +24,20 @@ def gaussian_reference(exposures, mean, covariance, confidence):
             float(location + scale * NormalDist().pdf(z) / (1 - confidence)))
 
 
-def rolling_var(losses, window, confidence):
+def rolling_var_es(losses, window, confidence):
+    """Return aligned one-step VaR and ES forecasts using only prior losses."""
     losses = np.asarray(losses, dtype=float)
-    if not 1 <= window < len(losses):
-        raise ValueError("Window must be shorter than the sample")
-    return np.array([empirical_tail(losses[t-window:t], confidence)[0]
-                     for t in range(window, len(losses))])
+    if losses.ndim != 1 or not np.isfinite(losses).all():
+        raise ValueError("Require a one-dimensional finite loss history")
+    if not isinstance(window, (int, np.integer)) or not 1 <= window < len(losses):
+        raise ValueError("Window must be a positive integer shorter than the sample")
+    estimates = np.array([empirical_tail(losses[t-window:t], confidence)[:2]
+                          for t in range(window, len(losses))])
+    return estimates[:, 0], estimates[:, 1]
+
+
+def rolling_var(losses, window, confidence):
+    return rolling_var_es(losses, window, confidence)[0]
 
 
 def exceedances(realized, forecasts, confidence):

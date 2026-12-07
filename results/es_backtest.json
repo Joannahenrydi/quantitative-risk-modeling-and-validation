@@ -1,0 +1,253 @@
+{
+  "data": "synthetic",
+  "seed": 20261207,
+  "window": 250,
+  "primary_confidence": 0.975,
+  "primary_hac_lags": 10,
+  "rolling_historical": {
+    "0.975": {
+      "mean_var": 19020.8508194346,
+      "mean_es": 23543.414908710973,
+      "tests_by_hac_lags": {
+        "0": {
+          "observations": 1250,
+          "confidence": 0.975,
+          "significance": 0.05,
+          "hac_lags": 0,
+          "exceptions": 34,
+          "expected_exceptions": 31.25000000000003,
+          "mean_var_hit_residual": 0.0021999999999998327,
+          "mean_es_gap": 1139.739573824994,
+          "joint_var_es": {
+            "statistic": 0.6825398523390794,
+            "df": 2,
+            "p_value": 0.7108670007005947,
+            "decision": "fail_to_reject"
+          },
+          "es_gap_diagnostic": {
+            "z": 0.8180899586706014,
+            "hac_standard_error": 1393.1714498452886,
+            "underprediction_p_value": 0.20665291105547653,
+            "two_sided_p_value": 0.41330582211095307,
+            "underprediction_decision": "fail_to_reject"
+          }
+        },
+        "10": {
+          "observations": 1250,
+          "confidence": 0.975,
+          "significance": 0.05,
+          "hac_lags": 10,
+          "exceptions": 34,
+          "expected_exceptions": 31.25000000000003,
+          "mean_var_hit_residual": 0.0021999999999998327,
+          "mean_es_gap": 1139.739573824994,
+          "joint_var_es": {
+            "statistic": 0.6330868952965188,
+            "df": 2,
+            "p_value": 0.7286633521630019,
+            "decision": "fail_to_reject"
+          },
+          "es_gap_diagnostic": {
+            "z": 0.7826760812331159,
+            "hac_standard_error": 1456.2085148038766,
+            "underprediction_p_value": 0.2169086757649413,
+            "two_sided_p_value": 0.4338173515298826,
+            "underprediction_decision": "fail_to_reject"
+          }
+        },
+        "25": {
+          "observations": 1250,
+          "confidence": 0.975,
+          "significance": 0.05,
+          "hac_lags": 25,
+          "exceptions": 34,
+          "expected_exceptions": 31.25000000000003,
+          "mean_var_hit_residual": 0.0021999999999998327,
+          "mean_es_gap": 1139.739573824994,
+          "joint_var_es": {
+            "statistic": 0.6081307010625954,
+            "df": 2,
+            "p_value": 0.7378126484264987,
+            "decision": "fail_to_reject"
+          },
+          "es_gap_diagnostic": {
+            "z": 0.7067897897326981,
+            "hac_standard_error": 1612.558062356891,
+            "underprediction_p_value": 0.23984856028493431,
+            "two_sided_p_value": 0.47969712056986863,
+            "underprediction_decision": "fail_to_reject"
+          }
+        },
+        "50": {
+          "observations": 1250,
+          "confidence": 0.975,
+          "significance": 0.05,
+          "hac_lags": 50,
+          "exceptions": 34,
+          "expected_exceptions": 31.25000000000003,
+          "mean_var_hit_residual": 0.0021999999999998327,
+          "mean_es_gap": 1139.739573824994,
+          "joint_var_es": {
+            "statistic": 0.6101190090051919,
+            "df": 2,
+            "p_value": 0.7370795135368549,
+            "decision": "fail_to_reject"
+          },
+          "es_gap_diagnostic": {
+            "z": 0.6242395241337371,
+            "hac_standard_error": 1825.8048870049058,
+            "underprediction_p_value": 0.26623514683812144,
+            "two_sided_p_value": 0.5324702936762429,
+            "underprediction_decision": "fail_to_reject"
+          }
+        }
+      }
+    },
+    "0.99": {
+      "mean_var": 23684.723198672502,
+      "mean_es": 27892.959559883486,
+      "tests_by_hac_lags": {
+        "0": {
+          "observations": 1250,
+          "confidence": 0.99,
+          "significance": 0.05,
+          "hac_lags": 0,
+          "exceptions": 13,
+          "expected_exceptions": 12.50000000000001,
+          "mean_var_hit_residual": 0.00040000000000007423,
+          "mean_es_gap": 2324.3011504824917,
+          "joint_var_es": {
+            "statistic": 1.676790208091982,
+            "df": 2,
+            "p_value": 0.43240393017544154,
+            "decision": "fail_to_reject"
+          },
+          "es_gap_diagnostic": {
+            "z": 0.9623187641755839,
+            "hac_standard_error": 2415.3131342853058,
+            "underprediction_p_value": 0.16794475306789294,
+            "two_sided_p_value": 0.3358895061357859,
+            "underprediction_decision": "fail_to_reject"
+          }
+        },
+        "10": {
+          "observations": 1250,
+          "confidence": 0.99,
+          "significance": 0.05,
+          "hac_lags": 10,
+          "exceptions": 13,
+          "expected_exceptions": 12.50000000000001,
+          "mean_var_hit_residual": 0.00040000000000007423,
+          "mean_es_gap": 2324.3011504824917,
+          "joint_var_es": {
+            "statistic": 1.897610254029747,
+            "df": 2,
+            "p_value": 0.3872034060448874,
+            "decision": "fail_to_reject"
+          },
+          "es_gap_diagnostic": {
+            "z": 0.9959550648112641,
+            "hac_standard_error": 2333.740981499956,
+            "underprediction_p_value": 0.1596359893263932,
+            "two_sided_p_value": 0.3192719786527864,
+            "underprediction_decision": "fail_to_reject"
+          }
+        },
+        "25": {
+          "observations": 1250,
+          "confidence": 0.99,
+          "significance": 0.05,
+          "hac_lags": 25,
+          "exceptions": 13,
+          "expected_exceptions": 12.50000000000001,
+          "mean_var_hit_residual": 0.00040000000000007423,
+          "mean_es_gap": 2324.3011504824917,
+          "joint_var_es": {
+            "statistic": 2.072380843242433,
+            "df": 2,
+            "p_value": 0.3548037633571248,
+            "decision": "fail_to_reject"
+          },
+          "es_gap_diagnostic": {
+            "z": 0.9576816611680593,
+            "hac_standard_error": 2427.0081016771296,
+            "underprediction_p_value": 0.1691116534786196,
+            "two_sided_p_value": 0.3382233069572392,
+            "underprediction_decision": "fail_to_reject"
+          }
+        },
+        "50": {
+          "observations": 1250,
+          "confidence": 0.99,
+          "significance": 0.05,
+          "hac_lags": 50,
+          "exceptions": 13,
+          "expected_exceptions": 12.50000000000001,
+          "mean_var_hit_residual": 0.00040000000000007423,
+          "mean_es_gap": 2324.3011504824917,
+          "joint_var_es": {
+            "statistic": 2.7663644239376572,
+            "df": 2,
+            "p_value": 0.2507792492287287,
+            "decision": "fail_to_reject"
+          },
+          "es_gap_diagnostic": {
+            "z": 0.928571046344787,
+            "hac_standard_error": 2503.0945770189965,
+            "underprediction_p_value": 0.17655571633551212,
+            "two_sided_p_value": 0.35311143267102424,
+            "underprediction_decision": "fail_to_reject"
+          }
+        }
+      }
+    }
+  },
+  "known_dgp_controls": {
+    "gaussian_oracle": {
+      "observations": 1250,
+      "confidence": 0.975,
+      "significance": 0.05,
+      "hac_lags": 10,
+      "exceptions": 27,
+      "expected_exceptions": 31.25000000000003,
+      "mean_var_hit_residual": -0.0033999999999999608,
+      "mean_es_gap": 307.33418182283623,
+      "joint_var_es": {
+        "statistic": 2.367036241680769,
+        "df": 2,
+        "p_value": 0.30619959426021226,
+        "decision": "fail_to_reject"
+      },
+      "es_gap_diagnostic": {
+        "z": 0.3098640124312987,
+        "hac_standard_error": 991.8356746605954,
+        "underprediction_p_value": 0.37833218532523955,
+        "two_sided_p_value": 0.7566643706504791,
+        "underprediction_decision": "fail_to_reject"
+      }
+    },
+    "same_var_half_es_gap": {
+      "observations": 1250,
+      "confidence": 0.975,
+      "significance": 0.05,
+      "hac_lags": 10,
+      "exceptions": 27,
+      "expected_exceptions": 31.25000000000003,
+      "mean_var_hit_residual": -0.0033999999999999608,
+      "mean_es_gap": 2122.571854985213,
+      "joint_var_es": {
+        "statistic": 15.137547135156904,
+        "df": 2,
+        "p_value": 0.0005163252985454532,
+        "decision": "reject"
+      },
+      "es_gap_diagnostic": {
+        "z": 2.1619300440858447,
+        "hac_standard_error": 981.7948831377317,
+        "underprediction_p_value": 0.015311784395819218,
+        "two_sided_p_value": 0.030623568791638436,
+        "underprediction_decision": "reject"
+      }
+    }
+  }
+}
