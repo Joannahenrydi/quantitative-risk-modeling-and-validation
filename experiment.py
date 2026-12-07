@@ -10,20 +10,24 @@ from risklab.validation import (
 )
 
 
-def run():
+def synthetic_inputs():
     rng = np.random.default_rng(20261207)
     exposures = np.array([600_000, 400_000])
     mean = np.zeros(2)
     covariance = np.array([[.000144, .000024], [.000024, .000064]])
-    confidence = .975
     losses = gaussian_losses(exposures, mean, covariance, 100_000, rng)
-    simulation = empirical_tail(losses, confidence)[:2]
-    reference = gaussian_reference(exposures, mean, covariance, confidence)
-
     observations = rng.multivariate_normal(mean, covariance, size=1500)
     scale = np.ones(len(observations))
     scale[750:850] = 2.5
     components = -observations * scale[:, None] * exposures
+    return exposures, mean, covariance, losses, components
+
+
+def run():
+    exposures, mean, covariance, losses, components = synthetic_inputs()
+    confidence = .975
+    simulation = empirical_tail(losses, confidence)[:2]
+    reference = gaussian_reference(exposures, mean, covariance, confidence)
     historical = components.sum(axis=1)
     window = 250
     forecasts = rolling_var(historical, window, .99)

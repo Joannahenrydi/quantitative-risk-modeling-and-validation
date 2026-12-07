@@ -9,6 +9,14 @@ A reproducible synthetic benchmark covers market risk measurement, stress testin
 - On the synthetic Gaussian portfolio, **100,000 Monte Carlo draws** gave 97.5% VaR and ES of **16,854.75** and **20,115.62**, versus analytical values of **16,814.62** and **20,056.11**.
 - Rolling 99% VaR recorded **13 exceptions in 1,250 synthetic observations (1.04%)**. Formal coverage and independence tests and empirical validation remain pending.
 
+## Research Figure
+
+![Top: realized synthetic losses, 99% VaR forecasts and exception timing. Bottom: the severity of the 13 exceedances. The 1.04% exception rate is descriptive and formal coverage and independence tests remain pending.](figures/research.svg)
+
+Top: realized synthetic losses, 99% VaR forecasts and exception timing. Bottom: the severity of the 13 exceedances. The 1.04% exception rate is descriptive and formal coverage and independence tests remain pending.
+
+Regenerate from the repository root with `python -m pip install matplotlib==3.11.2 numpy==2.5.3` and `python plot_research.py`.
+
 ## Research Question
 
 How do empirical and simulated tail-risk estimates compare with a Gaussian reference, and how often does rolling VaR breach?
