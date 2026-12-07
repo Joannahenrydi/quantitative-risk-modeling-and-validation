@@ -4,6 +4,7 @@ import json
 
 import numpy as np
 
+from risklab.backtesting import var_backtest
 from risklab.tail import component_tail, empirical_tail
 from risklab.validation import (
     exception_summary, gaussian_losses, gaussian_reference, rolling_var, scenario_losses,
@@ -46,6 +47,7 @@ def run():
             "equal_selloff": float(scenario_losses(exposures, [-.08, -.08])),
         },
         "rolling_99pct_var": exception_summary(historical[window:], forecasts, .99),
+        "formal_var_backtest": var_backtest(historical[window:], forecasts, .99),
     }
 
 

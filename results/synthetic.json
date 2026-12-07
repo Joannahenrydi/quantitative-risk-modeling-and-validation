@@ -29,5 +29,36 @@
     "exception_rate": 0.0104,
     "nominal_rate": 0.010000000000000009,
     "adjacent_exceptions": 0
+  },
+  "formal_var_backtest": {
+    "confidence": 0.99,
+    "significance": 0.05,
+    "observations": 1250,
+    "exceptions": 13,
+    "expected_exceptions": 12.50000000000001,
+    "transition_counts": {
+      "n00": 1223,
+      "n01": 13,
+      "n10": 13,
+      "n11": 0
+    },
+    "kupiec_unconditional_coverage": {
+      "lr": 0.019940589400931685,
+      "df": 1,
+      "p_value": 0.8877031364700114,
+      "decision": "fail_to_reject"
+    },
+    "christoffersen_independence": {
+      "lr": 0.2734678253238485,
+      "df": 1,
+      "p_value": 0.6010149551690702,
+      "decision": "fail_to_reject"
+    },
+    "christoffersen_conditional_coverage": {
+      "lr": 0.2942250707731091,
+      "df": 2,
+      "p_value": 0.8631968317611252,
+      "decision": "fail_to_reject"
+    }
   }
 }

@@ -7,13 +7,13 @@ A reproducible synthetic benchmark covers market risk measurement, stress testin
 ## Key Findings
 
 - On the synthetic Gaussian portfolio, **100,000 Monte Carlo draws** gave 97.5% VaR and ES of **16,854.75** and **20,115.62**, versus analytical values of **16,814.62** and **20,056.11**.
-- Rolling 99% VaR recorded **13 exceptions in 1,250 synthetic observations (1.04%)**. Formal coverage and independence tests and empirical validation remain pending.
+- Rolling 99% VaR recorded **13 exceptions in 1,250 synthetic observations (1.04%)**. At 5% significance, Kupiec and both Christoffersen tests failed to reject their null hypotheses. See [formal VaR backtesting](docs/var-backtesting.md).
 
 ## Research Figure
 
-![Top: realized synthetic losses, 99% VaR forecasts and exception timing. Bottom: the severity of the 13 exceedances. The 1.04% exception rate is descriptive and formal coverage and independence tests remain pending.](figures/research.svg)
+![Top: realized synthetic losses, 99% VaR forecasts and exception timing. Bottom: the severity of the 13 exceedances. The formal tests and sparse-transition caveats are documented below.](figures/research.svg)
 
-Top: realized synthetic losses, 99% VaR forecasts and exception timing. Bottom: the severity of the 13 exceedances. The 1.04% exception rate is descriptive and formal coverage and independence tests remain pending.
+Top: realized synthetic losses, 99% VaR forecasts and exception timing. Bottom: the severity of the 13 exceedances. The formal tests and sparse-transition caveats are documented below.
 
 Regenerate from the repository root with `python -m pip install matplotlib==3.11.2 numpy==2.5.3` and `python plot_research.py`.
 
@@ -47,7 +47,7 @@ Tests cover tail weighting, attribution reconciliation, the Gaussian reference a
 
 ## Failure Analysis
 
-An exception rate near 1% provides a descriptive check. Kupiec, Christoffersen and ES tests remain pending.
+The 99% VaR lab recorded 13 hits but no consecutive hits, so inference on exception clustering is weak. ES backtesting and empirical validation remain pending.
 
 ## Reproducibility
 
@@ -59,7 +59,7 @@ Static linear exposures and synthetic inputs. See [Basel III implementation gaps
 
 ## Research Status
 
-**Synthetic baseline verified.** Formal statistical and empirical validation pending.
+**P0 formal VaR backtesting complete on synthetic data.** Empirical validation and ES backtesting pending.
 
 ## Detailed Research Notes
 
@@ -110,5 +110,4 @@ The fixed-seed experiment uses a synthetic portfolio and shocks. See the
 The baseline assumes linear exposures. The simulation uses a fixed Gaussian
 covariance, while the separate backtesting sample includes a temporary
 volatility shock. Exception counts and adjacent exceptions are descriptive
-diagnostics. Formal coverage and independence tests, nonlinear revaluation and
-empirical validation are outside this release.
+diagnostics. Formal coverage and independence results are in the [P0 report](docs/var-backtesting.md). Nonlinear revaluation and empirical validation remain outside this release.

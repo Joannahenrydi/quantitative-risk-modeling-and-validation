@@ -32,14 +32,18 @@ def rolling_var(losses, window, confidence):
                      for t in range(window, len(losses))])
 
 
-def exception_summary(realized, forecasts, confidence):
+def exceedances(realized, forecasts, confidence):
     realized = np.asarray(realized, dtype=float)
     forecasts = np.asarray(forecasts, dtype=float)
     if (realized.ndim != 1 or realized.size == 0 or realized.shape != forecasts.shape
             or not np.isfinite(realized).all() or not np.isfinite(forecasts).all()
             or not 0 < confidence < 1):
         raise ValueError("Require aligned finite vectors and a valid confidence level")
-    breaches = realized > forecasts
+    return realized > forecasts
+
+
+def exception_summary(realized, forecasts, confidence):
+    breaches = exceedances(realized, forecasts, confidence)
     return {
         "observations": int(breaches.size),
         "exceptions": int(breaches.sum()),
