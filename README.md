@@ -17,6 +17,12 @@ Top: realized synthetic losses, 99% VaR forecasts and exception timing. Bottom: 
 
 Regenerate from the repository root with `python -m pip install matplotlib==3.11.2 numpy==2.5.3` and `python plot_research.py`.
 
+## Finite-Sample Calibration and Power
+
+![Actual rejection rates of the VaR LR tests under three processes and three sequence lengths](figures/var_power_study.svg)
+
+Across 180,000 simulated sequences, the nominal 5% tests showed materially different actual rejection rates in sparse samples. At 250 observations under calibrated IID hits, Kupiec rejected **9.35%**, while Christoffersen independence rejected **1.32%** and was unassessable in **7.95%**. At 1,250 observations the independence test detected the specified clustered alternative in **81.35%** of runs. [Study design, results and reproduction](docs/var-power-study.md)
+
 ## Research Question
 
 How do empirical and simulated tail-risk estimates compare with a Gaussian reference, and how often does rolling VaR breach?

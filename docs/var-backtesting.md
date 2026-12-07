@@ -45,6 +45,9 @@ higher-order dependence.
 Run `python -m unittest discover -s tests -v` and `python experiment.py`
 to regenerate the [recorded results](../results/synthetic.json).
 
+See the [finite-sample calibration and power study](var-power-study.md) for
+measured rejection rates under known IID and clustered hit processes.
+
 ## References
 
 - [Kupiec (1995), Techniques for Verifying the Accuracy of Risk Measurement Models](https://fraser.stlouisfed.org/title/finance-economics-discussion-series-1491/techniques-verifying-accuracy-risk-measurement-models-717921)
