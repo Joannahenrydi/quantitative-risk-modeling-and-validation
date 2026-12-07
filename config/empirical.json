@@ -1,0 +1,20 @@
+{
+  "weights": {"SPY": 0.30, "QQQ": 0.15, "TLT": 0.20, "HYG": 0.15, "GLD": 0.10, "EEM": 0.10},
+  "fetch_start": "2007-01-01",
+  "evaluation_start": "2008-01-01",
+  "evaluation_end": "2026-12-04",
+  "min_history": 150,
+  "max_history": 750,
+  "ewma_decay": 0.94,
+  "garch_refit_sessions": 21,
+  "confidence_levels": [0.975, 0.99],
+  "null_simulations": 20000,
+  "seed": 20261207,
+  "es_hac_lags": 10,
+  "significance": 0.05,
+  "crises": {
+    "gfc_2008": ["2008-01-01", "2009-03-31"],
+    "covid_2020": ["2020-02-19", "2020-06-30"],
+    "rate_cycle_2022": ["2022-01-01", "2022-12-31"]
+  }
+}
