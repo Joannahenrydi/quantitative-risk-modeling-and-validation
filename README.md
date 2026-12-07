@@ -2,7 +2,7 @@
 
 ## Executive Summary
 
-A reproducible synthetic benchmark covers market risk measurement, stress testing and VaR backtesting.
+Reproducible synthetic benchmarks and a five-model historical study cover market risk measurement, stress testing and VaR–ES backtesting.
 
 ## Key Findings
 
@@ -26,6 +26,10 @@ Across 180,000 simulated sequences, the nominal 5% tests showed materially diffe
 ## Expected Shortfall Backtesting
 
 The 97.5% rolling VaR–ES joint calibration test gave **p = 0.7287** on 1,250 synthetic losses. In a known-Gaussian control, holding VaR fixed while halving the ES–VaR spread left all 27 VaR hits unchanged but triggered rejection by the joint test (**p = 0.0005**). [Methods, results and reproduction](docs/es-backtesting.md)
+
+## Empirical Market Validation
+
+Five VaR–ES models were compared on **4,762 sequential one-day forecasts** for a fixed-weight portfolio of six ETFs from **January 2008 to December 2026**. GARCH(1,1)-Student-t had the lowest full-sample quantile losses and joint FZ0 score, but its 99% VaR failed the finite-sample-calibrated coverage and independence tests. Filtered historical simulation came closer to the nominal hit frequency, with clustering still detectable. [Frozen protocol](docs/empirical-protocol.md) · [Data audit, results and reproduction](docs/empirical-results.md)
 
 ## Research Question
 
@@ -57,7 +61,7 @@ Tests cover tail weighting, attribution reconciliation, the Gaussian reference a
 
 ## Failure Analysis
 
-The 99% VaR lab recorded 13 hits but no consecutive hits, so inference on exception clustering is weak. The separate ES study checks tail severity using joint VaR–ES calibration. Empirical validation remains pending.
+The 99% VaR lab recorded 13 hits but no consecutive hits, so inference on exception clustering is weak. The separate ES study checks tail severity using joint VaR–ES calibration. The empirical comparison is reported above.
 
 ## Reproducibility
 
@@ -69,7 +73,7 @@ Static linear exposures and synthetic inputs. See [Basel III implementation gaps
 
 ## Research Status
 
-**Formal VaR and VaR–ES backtesting implemented on synthetic data.** Empirical validation remains pending.
+**Synthetic validation and historical empirical model comparison complete.** Prospective and production-level regulatory validation remain open.
 
 ## Detailed Research Notes
 
@@ -120,4 +124,4 @@ The fixed-seed experiment uses a synthetic portfolio and shocks. See the
 The baseline assumes linear exposures. The simulation uses a fixed Gaussian
 covariance, while the separate backtesting sample includes a temporary
 volatility shock. Exception counts and adjacent exceptions are descriptive
-diagnostics. Formal coverage and independence results are in the [P0 report](docs/var-backtesting.md). Nonlinear revaluation and empirical validation remain outside this release.
+diagnostics. Formal coverage and independence results are in the [P0 report](docs/var-backtesting.md). Nonlinear revaluation remains outside the current implementation. See [Empirical Market Validation](#empirical-market-validation) for the separate ETF study.
